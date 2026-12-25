@@ -19,8 +19,11 @@ dmesg | tail -n 100
 
 | 项目 | 手册历史记录 | 本次采集 |
 | --- | --- | --- |
-| 板卡与 SoC | KICKPI K1A / RK3568B2 | 待填 |
-| 内核及架构 | Linux 5.10.160 / aarch64 | 待填 |
-| SPI 节点 | /dev/spidev3.0 | 待填 |
-| SPI3 CS0 | GPIO3_B5 / line 13 / 低有效 | 待填 |
-| 根挂载介质、DTB SHA-256 | 待查 | 待填 |
+| 板卡与 SoC | KICKPI K1A / RK3568B2 | KICKPI K1A / RK3568 |
+| 内核及架构 | Linux 5.10.160 / aarch64 | Linux 5.10.160 / aarch64 |
+| SPI 节点 | /dev/spidev3.0 | /dev/spidev3.0，绑定 spidev |
+| SPI3 CS0 | GPIO3_B5 / line 13 / 低有效 | GPIO3_B5，line 13，低有效 |
+| 根文件系统 | 待查 | MMC 上的 ext4 |
+| 运行态 DTB SHA-256 | 待查 | 板上与导出副本一致 |
+
+采集结果与波形见 [V0 验收记录](../evidence/v0/)。
