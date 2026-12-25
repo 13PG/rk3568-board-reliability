@@ -1,0 +1,43 @@
+name: Host CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux build and DTB tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends device-tree-compiler python3-pytest gcc-aarch64-linux-gnu libc6-dev-arm64-cross
+      - name: Run offline DTB regression tests
+        run: |
+          mkdir -p build
+          /usr/bin/python3 -m pytest -q tests/offline --junitxml=build/pytest.xml
+      - name: Compile and check SPI utility
+        run: |
+          cc -std=c11 -O2 -Wall -Wextra -Werror tools/spi_pulse.c -o build/spi_pulse-host
+          build/spi_pulse-host --help
+          aarch64-linux-gnu-gcc -std=c11 -O2 -Wall -Wextra -Werror tools/spi_pulse.c -o build/spi_pulse
+          aarch64-linux-gnu-readelf -h build/spi_pulse | grep -E 'Machine:[[:space:]]+AArch64'
+          (cd build && sha256sum spi_pulse > spi_pulse.sha256)
+      - name: Upload offline test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-test-report
+          path: build/pytest.xml
+      - name: Upload AArch64 SPI utility
+        uses: actions/upload-artifact@v4
+        with:
+          name: spi-pulse-aarch64
+          path: |
+            build/spi_pulse
+            build/spi_pulse.sha256

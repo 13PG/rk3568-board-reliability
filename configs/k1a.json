@@ -1,0 +1,8 @@
+{
+  "spi_node": "/spi@fe640000",
+  "spi_child": "/spi@fe640000/spi_test@0",
+  "gpio_controller": "/pinctrl/gpio3@fe760000",
+  "cs_offset": 13,
+  "cs_flags": 1,
+  "legacy_led_node": "/leds/gpio3b5"
+}
